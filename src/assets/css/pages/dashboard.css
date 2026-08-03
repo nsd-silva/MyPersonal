@@ -1,0 +1,290 @@
+/* ============================================================
+   dashboard.css
+   Dashboard do Profissional e Home do Aluno
+   ============================================================ */
+
+/* Seção: título de bloco */
+/* Titulo de secoes do dashboard/home. */
+.section-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--cor-texto);
+  margin-bottom: var(--space-4);
+}
+
+/* Grid de métricas */
+/* Grade responsiva dos cards de resumo. */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+/* Layout em duas colunas */
+/* Layout em duas colunas para blocos principais. */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+@media (max-width: 1024px) {
+  /* Layout em duas colunas para blocos principais. */
+.dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Box de seção */
+/* Caixa visual para secoes internas do dashboard. */
+.dashboard-box {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+/* Lista de alunos recentes */
+/* Lista vertical de alunos recentes. */
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--cor-fundo);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
+}
+
+.recent-item:hover {
+  background-color: var(--cor-secundaria);
+}
+
+.recent-item-name {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--cor-texto);
+}
+
+.recent-item-action {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--cor-primaria);
+  background-color: var(--cor-superficie);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--cor-borda);
+}
+
+.recent-item:hover .recent-item-action {
+  background-color: var(--cor-primaria);
+  color: var(--cor-superficie);
+  border-color: var(--cor-primaria);
+}
+
+/* Tabela de consultas/treinos do dia */
+/* Tabela de atividades do dia. */
+.day-table {
+  width: 100%;
+}
+
+.day-table th {
+  text-align: left;
+  padding: var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.day-table td {
+  padding: var(--space-3);
+  font-size: var(--font-size-sm);
+  border-bottom: 1px solid var(--cor-borda-suave);
+}
+
+.day-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Lista de compromissos */
+/* Lista de proximos compromissos. */
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.appointment-row {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--cor-fundo);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--cor-primaria);
+}
+
+.appointment-row-time {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--cor-primaria-hover);
+}
+
+.appointment-row-info {
+  font-size: var(--font-size-sm);
+  color: var(--cor-texto);
+}
+
+.appointment-row-aluno {
+  font-size: var(--font-size-xs);
+  color: var(--cor-texto-secundario);
+}
+
+/* Quick access cards (Home Aluno) */
+/* Grade de atalhos da home do aluno. */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.quick-card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.quick-card:hover {
+  border-color: var(--cor-primaria);
+  box-shadow: var(--shadow-md);
+}
+
+.quick-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.quick-card-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--cor-texto);
+}
+
+.quick-card-desc {
+  font-size: var(--font-size-xs);
+  color: var(--cor-texto-secundario);
+}
+
+.quick-card-arrow {
+  font-size: var(--font-size-lg);
+  color: var(--cor-primaria);
+}
+
+/* Treino da home (aluno) */
+/* Resumo do treino exibido na home do aluno. */
+.training-summary {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+.training-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.training-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3);
+  background-color: var(--cor-fundo);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.training-row-name {
+  font-weight: var(--font-weight-medium);
+  color: var(--cor-texto);
+}
+
+.training-row-meta {
+  font-size: var(--font-size-xs);
+  color: var(--cor-texto-secundario);
+}
+
+.training-row-video {
+  color: var(--cor-primaria);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+}
+
+/* Próximos compromissos (aluno) */
+/* Cards de proximos compromissos do aluno. */
+.next-appointments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.next-appointment-card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--cor-primaria);
+}
+
+.next-appointment-card .date-time {
+  font-size: var(--font-size-xs);
+  color: var(--cor-texto-secundario);
+  margin-bottom: var(--space-1);
+}
+
+.next-appointment-card .title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--cor-texto);
+}
+
+/* Chart placeholder */
+/* Placeholder visual para graficos futuros. */
+.chart-placeholder {
+  background: linear-gradient(135deg, var(--cor-fundo) 25%, transparent 25%, transparent 75%, var(--cor-fundo) 75%),
+              linear-gradient(135deg, var(--cor-fundo) 25%, transparent 25%, transparent 75%, var(--cor-fundo) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  border: 1px dashed var(--cor-borda-suave);
+  border-radius: var(--radius-lg);
+  padding: var(--space-12);
+  text-align: center;
+  color: var(--cor-texto-suave);
+  font-size: var(--font-size-sm);
+}
